@@ -2,13 +2,14 @@
 // Demi Bejide
 
 let scale = 15;
-
+let size = 10;
 function setup() {
   createCanvas(500, 500);
 }
 
 function draw() {
   background(255);
+  randomSeed(255);
   drawTree(width/2, height*.9, 90, 6);
 }
 
@@ -20,6 +21,20 @@ function drawLine( x1,  y1,  x2,  y2,  depth) {
   strokeWeight(1);
   if( depth < 5){
     drawLeaf(x2,y2, depth);
+  }
+  else if(width > 14){
+    drawLeaf(x2,y2, depth);
+  }
+}
+
+function keyPressed(){
+  if(key === "x"){
+    size += 5;
+  }
+  else if(key === "z"){
+    if(size > 5){
+      size -=5;
+    }
   }
 }
 
@@ -39,8 +54,7 @@ function drawTree(x1, y1, angle, depth) {
 }
 
 function drawLeaf(x,y, depth){
-  let size = map(depth,4,1,20,15);
-  //randomSeed(255);
-  fill(r,g,b);
-  circle(x,y,size);
+  let mapsize = map(depth,6,1,size,size - 5);
+  fill(random(255),random(255),random(255));
+  circle(x,y,mapsize);
 }
