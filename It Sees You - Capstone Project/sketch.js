@@ -3,20 +3,40 @@
 // Extra for Experts:
 // - describe what you did to take this project "above and beyond"
 
-let test;
-let xPos =0, yPos = 0;
+let bg1,bg2, character;
+//let xPos =0, yPos = 0;
 async function setup() {
-  test = await loadImage("/images/TestRoom.jpg");
-  createCanvas(windowWidth, windowHeight);
+  bg1 = await loadImage("/images/night_forest.png");
+  bg2 = await loadImage("/images/night_forest.png");
+  character = await loadImage("/images/night_forest.png");
+  createCanvas(950, 720);
   
 }
 
+let xPos = 450;
+let yPos = 400;
+let bgx = 475, bgy = 360;
 function draw() {
   background(0);
-  image(test,width/2 - test.width/2,height/2 - test.height/2);
+  bg1.resize(950,720);
+  bg2.resize(950,720);
+  image(bg1,bgx - bg1.width/2,bgy - bg1.height/2);
+  image(bg2,bgx - bg2.width/2 + bg1.width,bgy - bg2.height/2);
   loadPixels();
   fill(255);
   square(xPos,yPos,15);
+
+  
+  if(xPos >= width/2 && keyIsDown(RIGHT_ARROW)){
+    backgroundScroll();
+  }
+  else{
+    keyboardControls();
+  }
+  
+}
+
+function keyboardControls(){
   if(keyIsDown(UP_ARROW) === true){
     if(yPos > 0){
       yPos -= 1;
@@ -39,6 +59,14 @@ function draw() {
   }
 }
 
-function keyPressed(){
-  
+function backgroundScroll(){
+  bgx -= 1;
+}
+
+
+class Zombies{
+  constructor(x,y,amount){
+
+  }
+
 }
