@@ -22,16 +22,16 @@ async function loadImages(){
 }
 
 let xPos = 450;
-let yPos = 400;
+let yPos = 595;
 let bgx = 475, bgy = 360;
 function draw() {
-  background(0);
+  background(255);
   
   image(bg1,bgx - bg1.width/2,bgy - bg1.height/2);
   image(bg2,bgx - bg2.width/2 + bg1.width,bgy - bg2.height/2);
   loadPixels();
   fill(255);
-  square(xPos,yPos,15);
+  //square(xPos,yPos,15);
 
   if(keyIsDown("d")){
     draw_walkAnim();
@@ -49,13 +49,13 @@ function draw() {
 function keyboardControls(){
   if(keyIsDown("w") === true){
     if(yPos > 0){
-      yPos -= 5;
+      //yPos -= 5;
    
     }
   }
   else if(keyIsDown("s") === true){
     if(yPos < height){
-      yPos += 5;
+      //yPos += 5;
     }
   }
   else if(keyIsDown('a') === true){
@@ -78,15 +78,20 @@ function backgroundScroll(){
 }
 
 function draw_walkAnim(){
-  image(walkAnim[walkIndex],xPos,yPos);
+  image(walkAnim[walkIndex],xPos - walkAnim[walkIndex].width/2,yPos- walkAnim[walkIndex].height/2);
   if(frameCount %2 === 0){
     if(walkIndex < 11){
       walkIndex++;
     }
+  
+    else{
+      walkIndex = 0;
+    }
   }
-  else{
-    walkIndex = 0;
-  }
+}
+
+function draw_runAnim(){
+
 }
 
 
