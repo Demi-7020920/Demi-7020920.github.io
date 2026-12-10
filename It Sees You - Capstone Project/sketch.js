@@ -7,7 +7,7 @@ let bg1,bg2;
 let walkAnim = [], walkIndex = 0;
 let idleAnim = [], idleIndex = 0;
 let runAnim = [], runIndex = 0, run = false;
-
+let zombies = [];
 
 async function setup() {
   await loadImages();
@@ -34,6 +34,7 @@ async function loadImages(){
 let xPos = 450;
 let yPos = 595;
 let bgx = 475, bgy = 360;
+
 function draw() {
   background(255);
   image(bg1,bgx - bg1.width/2,bgy - bg1.height/2);
@@ -59,6 +60,17 @@ function draw() {
   }
   else{
     keyboardControls();
+  }
+
+  if(zombies.length < 5){
+    zombies.push(new Zombie(width,595));
+  }
+  for(let i of zombies){
+    i.display();
+    i.update();
+    //if(zombies[i].x < 0){
+      //zombies.splice(i,i+1);
+    //}
   }
 }
 
@@ -101,11 +113,26 @@ function keyboardControls(){
   }
 }
 
-class Zombies{
-  constructor(x,y,amount){
-
+class Zombie{
+  constructor(x,y){
+    this.x = x;
+    this.y = y;
+    this.type = random([1,2,3]);
   }
-
+  display(){
+    if(this.type === 1){
+      square(this.x,this.y,50);
+    }
+    if(this.type === 2){
+      square(this.x,this.y, 70);
+    }
+    if(this.type === 3){
+      square(this.x,this.y,100);
+    }
+  }
+  update(){
+    this.x -=1;
+  }
 }
 
 
