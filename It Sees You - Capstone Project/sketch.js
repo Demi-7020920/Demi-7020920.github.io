@@ -65,14 +65,12 @@ function draw() {
   }
 
   if(zombies_dead === true){
-    if(zombies.length < random([1,2,3,4,5]) ){
-      if( frameCount %60 === 0){
-        zombies.push(new Zombie(width,595));
-      }
+    for(let i = random([1,2,3,4,5]); i > zombies.length; i--){
+      zombies.push(new Zombie(width,595));
+
     }
-    else{
-      zombies_dead = false;
-    }
+    zombies_dead = false;
+    console.log(zombies.length);
   }
   
   let i = 0;
@@ -138,9 +136,9 @@ class Zombie {
     }
   }
   update() {
-    if(run === true){
+    if(run === true && keyIsDown("d")){
       if(this.x > xPos){
-        this.x -= map();
+        this.x -= 5;
       }
       
     }
@@ -153,7 +151,8 @@ class Zombie {
   isDamaged(){
     if(mouseIsPressed === true && this.x <= xPos){
       this.hp -=10;
-      console.log(this.hp);
+      //delayTime(0.1);
+      //console.log(this.hp);
     }
   }
 }
@@ -174,7 +173,7 @@ class Zombie {
 
 function backgroundScroll() {
   if (run === true) {
-    bgx -= 5;
+    bgx -= 4;
   }
   else {
     bgx -= 2;
