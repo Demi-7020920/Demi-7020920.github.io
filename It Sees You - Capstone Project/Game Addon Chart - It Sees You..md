@@ -14,7 +14,13 @@ To-Do List:
 
 
 
-3\. Find a zombie sprite sheet and import the m1 attacks for the MC.
+3\. ~~Find a zombie sprite sheet and import the m1 attacks for the MC.~~
+
+potential ones:
+
+https://www.behance.net/gallery/155692357/Free-Zombie-Sprite-Sheet-Pack-Pixel-Art
+
+
 
 
 
@@ -30,7 +36,7 @@ To-Do List:
 
 
 
-7\. Make the character able to flip, and set the characters position to forever be the middle of the screen.
+7\. Make the character able to flip, and set the characters position to forever be the middle of the screen. Scale might have the solution.
 
 
 

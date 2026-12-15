@@ -7,6 +7,7 @@ let bg1, bg2;
 let walkAnim = [], walkIndex = 0;
 let idleAnim = [], idleIndex = 0;
 let runAnim = [], runIndex = 0, run = false;
+let attack1Anim = [], attack2Anim = [],attack_AnimOver = true, attackIndex = 0, recent = 0;
 let zombies = [], zombies_dead = true;
 
 async function setup() {
@@ -28,6 +29,12 @@ async function loadImages() {
   }
   for (let i = 0; i < 6; i++) {
     runAnim.push(await loadImage("/images/Moonstone_Keeper Eldermoon_Grove - By SUCART/run/No BG/" + i + ".png"));
+  }
+  for (let i = 0; i < 11; i++) {
+    attack1Anim.push(await loadImage("/images/Moonstone_Keeper Eldermoon_Grove - By SUCART/attack1/No BG/" + i + ".png"));
+  }
+  for (let i = 0; i < 10; i++) {
+    attack2Anim.push(await loadImage("/images/Moonstone_Keeper Eldermoon_Grove - By SUCART/attack2/No BG/" + i + ".png"));
   }
   loadPixels();
   
@@ -55,7 +62,20 @@ function draw() {
     }
   }
   else {
-    draw_idleAnim();
+    if(!attack_AnimOver){
+      if(recent === 0){
+        draw_attack1Anim();
+        
+      }
+      else{
+        draw_attack2Anim();
+        
+      }
+      
+    }
+    else{
+      draw_idleAnim();
+    }
   }
   if (xPos >= width / 2 && keyIsDown("d")) {
     backgroundScroll();
@@ -67,7 +87,6 @@ function draw() {
   if(zombies_dead === true){
     for(let i = random([1,2,3,4,5]); i > zombies.length; i--){
       zombies.push(new Zombie(width,595));
-
     }
     zombies_dead = false;
     console.log(zombies.length);
@@ -89,7 +108,11 @@ function draw() {
   }
 }
 
-
+function mousePressed(){
+  if(attack_AnimOver === true){
+    attack_AnimOver = false;
+  }
+}
 
 function keyPressed() {
   if (key === "f") {
@@ -201,7 +224,7 @@ function draw_walkAnim() {
 
 function draw_idleAnim() {
   image(idleAnim[idleIndex], xPos - idleAnim[idleIndex].width / 2, yPos - idleAnim[idleIndex].height / 2);
-  if (frameCount % 2 === 0) {
+  if (frameCount % 3 === 0) {
     if (idleIndex < 16) {
       idleIndex++;
     }
@@ -214,7 +237,7 @@ function draw_idleAnim() {
 
 function draw_runAnim() {
   image(runAnim[runIndex], xPos - runAnim[runIndex].width / 2, yPos - runAnim[runIndex].height / 2);
-  if (frameCount % 2 === 0) {
+  if (frameCount % 3 === 0) {
     if (runIndex < 5) {
       runIndex++;
     }
@@ -224,4 +247,36 @@ function draw_runAnim() {
     }
   }
 }
+
+function draw_attack1Anim() {
+  image(attack1Anim[attackIndex], xPos - attack1Anim[attackIndex].width / 2, yPos - attack1Anim[attackIndex].height / 2);
+  if (frameCount % 3 === 0) {
+    if (attackIndex < 10) {
+      attackIndex++;
+    }
+
+    else {
+      attackIndex = 0;
+      attack_AnimOver = true;
+      recent = 1;
+    }
+  }
+  
+}
+function draw_attack2Anim() {
+  image(attack2Anim[attackIndex], xPos - attack2Anim[attackIndex].width / 2, yPos - attack2Anim[attackIndex].height / 2);
+  if (frameCount % 3 === 0) {
+    if (attackIndex < 9) {
+      attackIndex++;
+    }
+
+    else {
+      attackIndex = 0;
+      attack_AnimOver = true;
+      recent = 0;
+    }
+  }
+  
+}
+
 
