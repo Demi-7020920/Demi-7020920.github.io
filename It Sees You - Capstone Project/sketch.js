@@ -146,6 +146,7 @@ class Zombie {
     this.y = y;
     this.type = random([1, 2, 3]);
     this.hp = random([50,100,150]);
+    this.speed = random(0,5);
   }
   display() {
     if (this.type === 1) {
@@ -159,21 +160,29 @@ class Zombie {
     }
   }
   update() {
+    // change the speed when the zombie gets to the player
     if(run === true && keyIsDown("d")){
-      if(this.x > xPos){
-        this.x -= 5;
+      if(this.x > xPos + 5){
+        this.x -= this.speed;
+      }
+      else if(this.x < xPos){
+        this.x += this.speed;
       }
       
     }
     else{
-      if(this.x > xPos){
-        this.x -= 3;
+      if(this.x > xPos + 5){
+        this.x -= this.speed;
+      } 
+      else if(this.x < xPos){
+        this.x += this.speed;
       }  
     }
   }
   isDamaged(){
-    if(mouseIsPressed === true && this.x <= xPos){
+    if(mouseIsPressed === true && this.x <= xPos + 40 && attack_AnimOver === false){
       this.hp -=10;
+      this.x += 30;
       //delayTime(0.1);
       //console.log(this.hp);
     }
