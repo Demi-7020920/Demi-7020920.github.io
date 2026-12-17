@@ -8,7 +8,8 @@ let walkAnim = [], walkIndex = 0;
 let idleAnim = [], idleIndex = 0;
 let runAnim = [], runIndex = 0, run = false;
 let attack1Anim = [], attack2Anim = [],attack_AnimOver = true, attackIndex = 0, recent = 0;
-let zombies = [], zombies_dead = true;
+let zombies = [], zombies_dead = true, zombieAnim = [];
+let universalIndex = 0;
 
 async function setup() {
   await loadImages();
@@ -35,6 +36,9 @@ async function loadImages() {
   }
   for (let i = 0; i < 10; i++) {
     attack2Anim.push(await loadImage("/images/Moonstone_Keeper Eldermoon_Grove - By SUCART/attack2/No BG/" + i + ".png"));
+  }
+  for (let i = 0; i < 28; i++) {
+    zombieAnim.push(await loadImage("/images/zombies/" + i + ".png"));
   }
   loadPixels();
   
@@ -160,30 +164,30 @@ class Zombie {
     }
   }
   update() {
-    // change the speed when the zombie gets to the player
-    if(run === true && keyIsDown("d")){
-      if(this.x > xPos + 5){
-        this.x -= this.speed;
+    if(keyIsDown("d")){
+      universalAnim(this.x,this.y,20,27,1);
+      if(run === true){
+        this.x -= 3;
       }
-      else if(this.x < xPos){
-        this.x += this.speed;
+      else{
+        this.x -= 1;
       }
-      
     }
-    else{
-      if(this.x > xPos + 5){
-        this.x -= this.speed;
-      } 
-      else if(this.x < xPos){
-        this.x += this.speed;
-      }  
+    if(this.x - xPos <= 200 ){
+      if(this.x > xPos + 20){
+        this.x -= 2;
+      }
+      else{
+        if(this.x > xPos){
+          this.x -= 1;
+        }
+      }
     }
   }
   isDamaged(){
     if(mouseIsPressed === true && this.x <= xPos + 40 && attack_AnimOver === false){
       this.hp -=10;
       this.x += 30;
-      //delayTime(0.1);
       //console.log(this.hp);
     }
   }
@@ -205,10 +209,10 @@ class Zombie {
 
 function backgroundScroll() {
   if (run === true) {
-    bgx -= 4;
+    bgx -= 3;
   }
   else {
-    bgx -= 2;
+    bgx -= 1;
   }
 
   if (bgx < -width / 2) {
@@ -288,4 +292,18 @@ function draw_attack2Anim() {
   
 }
 
+function universalAnim(x,y,start,stop,type){
+  universalIndex = start;
+  if (type === 1){
+    image(zombieAnim[universalIndex], x - zombieAnim[universalIndex].width / 2, y - zombieAnim[universalIndex].height / 2);
+  }
+  if (frameCount % 3 === 0) {
+    if (universalIndex < stop) {
+      universalIndex++;
+    }
 
+    else {
+      universalIndex = 0;
+    }
+  }
+}
